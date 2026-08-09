@@ -222,6 +222,9 @@ services:
       - TEMPORAL_NAMESPACE=default
     networks:
       - temporal-network
+    configs:
+      - source: temporal-dynamicconfig
+        target: /etc/temporal/config/dynamicconfig/development-sql.yaml
 
   temporal-admin-tools:
     container_name: temporal-admin-tools
@@ -259,6 +262,16 @@ volumes:
 
   postiz-uploads:
     external: false
+
+configs:
+  temporal-dynamicconfig:
+    content: |
+      limit.maxIDLength:
+        - value: 255
+          constraints: {}
+      system.forceSearchAttributesCacheRefreshOnRead:
+        - value: true
+          constraints: {}
 
 networks:
   postiz-network:
