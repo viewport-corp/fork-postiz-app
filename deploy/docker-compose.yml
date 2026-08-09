@@ -1,6 +1,6 @@
 services:
   postiz:
-    image: ghcr.io/gitroomhq/postiz-app:v2.21.10
+    image: ghcr.io/gitroomhq/postiz-app:v2.23.0
     container_name: postiz
     restart: always
     environment:
@@ -54,6 +54,8 @@ services:
       PINTEREST_CLIENT_SECRET: ''
       DRIBBBLE_CLIENT_ID: ''
       DRIBBBLE_CLIENT_SECRET: ''
+      TUMBLR_CLIENT_ID: ''
+      TUMBLR_CLIENT_SECRET: ''
       DISCORD_CLIENT_ID: ''
       DISCORD_CLIENT_SECRET: ''
       DISCORD_BOT_TOKEN_ID: ''
