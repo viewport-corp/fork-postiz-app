@@ -14,7 +14,8 @@ services:
       BACKEND_INTERNAL_URL: '${BACKEND_INTERNAL_URL:-http://localhost:3000}'
       TEMPORAL_ADDRESS: "temporal:7233"
       IS_GENERAL: 'true'
-      DISABLE_REGISTRATION: 'false'
+      DISABLE_REGISTRATION: '${DISABLE_REGISTRATION:-false}'
+      NEXT_PUBLIC_OVERRIDE_BACKEND_URL: '${NEXT_PUBLIC_OVERRIDE_BACKEND_URL:-}'
 
       # === Storage Settings
       STORAGE_PROVIDER: '${STORAGE_PROVIDER:-local}'
@@ -67,17 +68,16 @@ services:
       MASTODON_CLIENT_ID: ''
       MASTODON_CLIENT_SECRET: ''
 
-      # === OAuth & Authentik Settings
-      # NEXT_PUBLIC_POSTIZ_OAUTH_DISPLAY_NAME: 'Authentik'
-      # NEXT_PUBLIC_POSTIZ_OAUTH_LOGO_URL: 'https://raw.githubusercontent.com/walkxcode/dashboard-icons/master/png/authentik.png'
-      # POSTIZ_GENERIC_OAUTH: 'false'
-      # POSTIZ_OAUTH_URL: 'https://auth.example.com'
-      # POSTIZ_OAUTH_AUTH_URL: 'https://auth.example.com/application/o/authorize'
-      # POSTIZ_OAUTH_TOKEN_URL: 'https://auth.example.com/application/o/token'
-      # POSTIZ_OAUTH_USERINFO_URL: 'https://authentik.example.com/application/o/userinfo'
-      # POSTIZ_OAUTH_CLIENT_ID: ''
-      # POSTIZ_OAUTH_CLIENT_SECRET: ''
-      # POSTIZ_OAUTH_SCOPE: "openid profile email"  # Optional: uncomment to override default scope
+      # === OAuth & Authentik Settings (values injected via Dokploy env)
+      NEXT_PUBLIC_POSTIZ_OAUTH_DISPLAY_NAME: '${NEXT_PUBLIC_POSTIZ_OAUTH_DISPLAY_NAME:-}'
+      POSTIZ_GENERIC_OAUTH: '${POSTIZ_GENERIC_OAUTH:-false}'
+      POSTIZ_OAUTH_URL: '${POSTIZ_OAUTH_URL:-}'
+      POSTIZ_OAUTH_AUTH_URL: '${POSTIZ_OAUTH_AUTH_URL:-}'
+      POSTIZ_OAUTH_TOKEN_URL: '${POSTIZ_OAUTH_TOKEN_URL:-}'
+      POSTIZ_OAUTH_USERINFO_URL: '${POSTIZ_OAUTH_USERINFO_URL:-}'
+      POSTIZ_OAUTH_CLIENT_ID: '${POSTIZ_OAUTH_CLIENT_ID:-}'
+      POSTIZ_OAUTH_CLIENT_SECRET: '${POSTIZ_OAUTH_CLIENT_SECRET:-}'
+      POSTIZ_OAUTH_SCOPE: '${POSTIZ_OAUTH_SCOPE:-openid profile email}'
 
       # === Sentry
 
